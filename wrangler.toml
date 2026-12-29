@@ -1,0 +1,35 @@
+# 星云霸业 backend Worker (xingyun-baye-api).
+# The Worker has no public route: it is only reachable through the Pages
+# project's ARENA_API service binding. workers_dev stays disabled.
+name = "xingyun-baye-api"
+main = "worker/index.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+[vars]
+STAGE = "production"
+
+[[durable_objects.bindings]]
+name = "ARENA"
+class_name = "ArenaState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ArenaState"]
+
+# Preview backend (xingyun-baye-api-preview), bound by the Pages preview
+# environment. Deploy with: npx wrangler deploy --env preview
+[env.preview]
+name = "xingyun-baye-api-preview"
+workers_dev = false
+
+[env.preview.vars]
+STAGE = "preview"
+
+[[env.preview.durable_objects.bindings]]
+name = "ARENA"
+class_name = "ArenaState"
+
+[[env.preview.migrations]]
+tag = "v1"
+new_sqlite_classes = ["ArenaState"]

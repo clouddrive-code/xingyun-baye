@@ -1,0 +1,23 @@
+# 星云霸业 frontend Pages project (xingyun-baye).
+# Deploy the frontend/ directory (after running scripts/download-assets.mjs)
+# together with functions/:
+#   npx wrangler pages deploy frontend --project-name xingyun-baye
+# (run from the repo root so functions/ is picked up; copy functions/ into
+# the deploy root if your wrangler version requires it next to the assets)
+#
+# Service bindings (also settable in the dashboard under
+# Pages > xingyun-baye > Settings > Bindings):
+#   Production: ARENA_API -> Worker xingyun-baye-api
+#   Preview:    ARENA_API -> Worker xingyun-baye-api-preview
+name = "xingyun-baye"
+pages_build_output_dir = "frontend"
+compatibility_date = "2026-10-01"
+
+[[services]]
+binding = "ARENA_API"
+service = "xingyun-baye-api"
+
+[env.preview]
+[[env.preview.services]]
+binding = "ARENA_API"
+service = "xingyun-baye-api-preview"
