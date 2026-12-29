@@ -1,8 +1,47 @@
+<div align="center">
+
 # 星云霸业 · 星海觉醒
 
-深空舰队策略游戏：指挥舰队占领空间站、扩张星域。单机有主线战役与每日竞速（signal，每天固定种子、限时 3 分钟清场打 AI），联机有真人对决房间（duel，房间码/快速匹配、镜像地图、段位积分与排行榜）。
+![星云霸业](docs/social-preview.png)
 
-线上站点：<https://xingyun-baye.pages.dev/>（自定义域名 xingyun.skir.eu.cc）
+**深空舰队策略游戏 — 指挥舰队占领空间站，扩张你的星域。**
+
+[![在线游玩](https://img.shields.io/badge/▶_在线游玩-xingyun--baye.pages.dev-2ea44f?style=for-the-badge)](https://xingyun-baye.pages.dev/)
+
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/pages/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/)
+[![Durable Objects](https://img.shields.io/badge/Durable_Objects-SQLite-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/durable-objects/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![PWA](https://img.shields.io/badge/PWA-离线可玩-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/progressive-web-apps/)
+
+</div>
+
+## 游戏特色
+
+- **主线战役**：单机推进星域征服，32 位指挥官各有技能与养成线
+- **每日信号竞速（signal）**：每天固定种子、限时 3 分钟清场打 AI，和全服比速度
+- **真人对决（duel）**：房间码 / 快速匹配、镜像地图公平对局、段位积分与排行榜
+- **权威实时模拟**：服务端 50ms tick 推进战场，SSE 推送状态，防作弊结算
+- **云存档与账号**：进度、勋章、排行榜全部存服务端，换设备接着打
+- **PWA 离线缓存**：装到主屏幕，断网也能打开单机内容
+- **全 Cloudflare 部署**：Pages 静态前端 + Worker + Durable Object，零服务器运维
+
+## 游戏画面
+
+| 战役指挥 | 联机竞技场 |
+|---|---|
+| ![战役指挥](https://xingyun-baye.pages.dev/assets/art/hero/campaign-command.webp) | ![联机竞技场](https://xingyun-baye.pages.dev/assets/art/hero/online-arena.webp) |
+| ![战场](https://xingyun-baye.pages.dev/assets/art/hero/battle-backdrop-hd.webp) | ![指挥中心](https://xingyun-baye.pages.dev/assets/art/hero/command-center.webp) |
+
+## 玩法模式
+
+| 模式 | 说明 |
+|---|---|
+| 主线战役 | 单机星域征服，解锁指挥官与空间站 |
+| 每日信号竞速 | 每日固定种子，3 分钟限时清场，竞速榜 |
+| 真人对决 | 房间码 / 快速匹配，镜像地图，段位与排行榜 |
+
+线上游玩：<https://xingyun-baye.pages.dev/>
 
 ## 架构
 
@@ -77,3 +116,7 @@ npx wrangler pages dev frontend  # 前端 + Functions（需另开终端跑 Worke
 ```bash
 npx esbuild worker/index.mjs --bundle --format=esm --outfile=/tmp/bundle.mjs
 ```
+
+## Star 历史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=clouddrive-code/xingyun-baye&type=Date)](https://star-history.com/#clouddrive-code/xingyun-baye&Date)
