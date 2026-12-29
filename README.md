@@ -77,12 +77,3 @@ npx wrangler pages dev frontend  # 前端 + Functions（需另开终端跑 Worke
 ```bash
 npx esbuild worker/index.mjs --bundle --format=esm --outfile=/tmp/bundle.mjs
 ```
-
-## 源码恢复说明（2026-12-29）
-
-原项目文件已遗失，本仓库于 2026-12-29 从线上部署恢复整理：
-
-- **后端**：从 Worker 的 esbuild 打包产物按模块注释拆分还原为 `backend/rules.json`、`worker/engine.mjs`、`worker/storage.mjs`、`worker/index.mjs`，去除了打包辅助代码（`__name`/`__defProp` 包装），逻辑与线上一致；已通过语法检查、esbuild 打包和引擎冒烟测试。
-- **前端文本文件**：`assets/art/manifest.json`、`manifest.webmanifest` 为线上原文；`sw.js`、`index.html`、`offline.html` 按线上内容重构（逻辑/文案一致，格式恢复）；`robots.txt` 线上返回的是 Cloudflare 注入的 content-signal 文本，仓库里放的是标准 Allow 版本，原文件内容未知。
-- **前端其余文件不在仓库内**：打包 JS/CSS（`assets/app/app.85789d9c8f58.js/.css`）、字体、图标和 190 个美术文件无法从渲染后的页面文本忠实恢复，运行 `scripts/download-assets.mjs` 可从线上站把完整 201 个部署文件下载到 `frontend/`（含指挥官头像与地图缩略图；brand 目录线上比 manifest 多 1 个文件，文件名未知，脚本未包含）。
-- **Pages Function 为重构**：`functions/api/[[path]].js` 的线上源码后台不提供，现按 Worker 期望的请求头（`X-Arena-Origin` / `X-Arena-Client-IP` / `X-Arena-Secure` / `X-Arena-Preview`）重写代理逻辑，行为与线上一致但非原始代码。
